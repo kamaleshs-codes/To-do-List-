@@ -9,6 +9,19 @@ const Todo = () => {
       : [],
   );
 
+  const [searchTasks, setSearchTasks] = useState("");
+
+  const searchedTask = (searchItem) => {
+    setSearchTasks(searchItem.target.value);
+  };
+
+  const filteredTasks = todolist.filter((todo) => {
+    const filterTask = todo.text
+      .toLowerCase()
+      .includes(searchTasks.toLowerCase());
+    return filterTask;
+  });
+
   const inputRef = useRef();
   const addTask = () => {
     const inputText = inputRef.current.value.trim();
@@ -46,7 +59,7 @@ const Todo = () => {
   }, [todolist]);
 
   return (
-    <div className="min-h-screen flex justify-center">
+    <div className='min-h-screen flex justify-center'>
       <div className='bg-white place-self-center w-11/12 max-w-md flex flex-col p-7 rounded-xl'>
         <div className='flex items-center mt-7 gap-2'>
           <img src={Todo_icon} alt='' className='w-8' />
@@ -69,7 +82,17 @@ const Todo = () => {
         </div>
 
         <div>
-          {todolist.map((item, index) => {
+          <input
+            type='text'
+            placeholder='Search Tasks..'
+            value={searchTasks}
+            onChange={searchedTask}
+            className='bg-gray-200 placeholder:text-slate-600 p-3 rounded-md w-full mb-2'
+          />
+        </div>
+
+        <div>
+          {filteredTasks.map((item, index) => {
             return (
               <TodoItems
                 key={index}
